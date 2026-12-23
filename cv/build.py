@@ -58,9 +58,10 @@ def ul(items): return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
 def row(a, b): return f'<div class="r"><span>{a}</span><span>{b}</span></div>'
 
 for lang, d in CV.items():
-    body = (f'<h1>JORGE SORIANO PIJUÁN</h1><p class="c"><b>Email:</b> <a href="mailto:jsorianopijuan99@gmail.com">jsorianopijuan99@gmail.com</a> '
+    body = (f'<h1>JORGE SORIANO PIJUÁN</h1><p class="c"><a href="mailto:jsorianopijuan99@gmail.com">jsorianopijuan99@gmail.com</a> '
             f'&nbsp;<b>LinkedIn:</b> <a href="https://www.linkedin.com/in/jorge-soriano-piju%C3%A1n/">jorge-soriano-pijuán</a> '
-            f'&nbsp;<b>GitHub:</b> <a href="https://github.com/Jsoriano99">github.com/Jsoriano99</a></p>'
+            f'&nbsp;<b>GitHub:</b> <a href="https://github.com/Jsoriano99">Jsoriano99</a> '
+            f'&nbsp;<b>Portfolio:</b> <a href="https://jsoriano99.github.io/portfolio/">jsoriano99.github.io/portfolio</a></p>'
             f'<h2>{d["exp"]}</h2><b>{d["company"]}</b>{row(d["role"], d["date"])}{ul(d["bullets"])}'
             f'<h2>{d["edu"]}</h2>{row(d["school"], d["sdate"])}{ul(d["ebul"])}{row(d["course"], d["cdate"])}{ul(d["cbul"])}'
             f'<h2>{d["extra"]}</h2>' + ''.join(f'<p><b>{k}:</b> {v}</p>' for k, v in d['lines']) + f'<b>{d["ih"]}:</b>{ul(d["ints"])}')
