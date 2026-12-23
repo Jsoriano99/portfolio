@@ -49,7 +49,7 @@ CV = {
 
 CSS = '''@page{size:A4;margin:11mm 13mm}*{box-sizing:border-box}
 body{font:9.7pt/1.33 Arial,"Liberation Sans",sans-serif;color:#000;margin:0}a{color:#000;text-decoration:underline}
-h1{font-size:15pt;text-align:center;margin:0 0 4px}.c{text-align:center;margin:0 0 9px}
+h1{font-size:15pt;text-align:center;margin:0 0 4px}.c{text-align:center;white-space:nowrap;font-size:9.4pt;margin:0 0 9px}
 h2{font-size:10pt;margin:11px 0 5px;padding-top:9px;border-top:.8px solid #555}
 .r{display:flex;justify-content:space-between;font-weight:700;gap:12px;margin-top:5px}
 ul{margin:3px 0 0;padding-left:20px}li{margin-bottom:4px}p{margin:0 0 4px}'''
@@ -61,7 +61,7 @@ for lang, d in CV.items():
     body = (f'<h1>JORGE SORIANO PIJUÁN</h1><p class="c"><a href="mailto:jsorianopijuan99@gmail.com">jsorianopijuan99@gmail.com</a> '
             f'&nbsp;<b>LinkedIn:</b> <a href="https://www.linkedin.com/in/jorge-soriano-piju%C3%A1n/">jorge-soriano-pijuán</a> '
             f'&nbsp;<b>GitHub:</b> <a href="https://github.com/Jsoriano99">Jsoriano99</a> '
-            f'&nbsp;<b>Portfolio:</b> <a href="https://jsoriano99.github.io/portfolio/">jsoriano99.github.io/portfolio</a></p>'
+            f'&nbsp;<b>Web:</b> <a href="https://jsoriano99.github.io/portfolio/">jsoriano99.github.io/portfolio</a></p>'
             f'<h2>{d["exp"]}</h2><b>{d["company"]}</b>{row(d["role"], d["date"])}{ul(d["bullets"])}'
             f'<h2>{d["edu"]}</h2>{row(d["school"], d["sdate"])}{ul(d["ebul"])}{row(d["course"], d["cdate"])}{ul(d["cbul"])}'
             f'<h2>{d["extra"]}</h2>' + ''.join(f'<p><b>{k}:</b> {v}</p>' for k, v in d['lines']) + f'<b>{d["ih"]}:</b>{ul(d["ints"])}')
