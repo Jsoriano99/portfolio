@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Jorge Soriano, analista de datos</title>
+<meta name="description" content="Jorge Soriano, analista de datos. Proyectos con SQL y Python.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;900&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--card:#141417;--chip:#0b0b0e;--line:#29292f;--ink:#f7f8fa;--soft:#b0b4be;--blue:#12b5ea;--mono:"Geist Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:112px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(46px,8.500vw,84px);line-height:1;letter-spacing:-.04em;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,38px);line-height:1.15;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h3{font-size:clamp(20px,2.400vw,25px);line-height:1.25;letter-spacing:-.015em;font-weight:700}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.w{max-width:1000px;margin:auto;padding-inline:18px}
+.bar{position:sticky;top:12px;z-index:5;max-width:1100px;margin:12px auto 0;padding-inline:12px}
+nav{display:flex;align-items:center;gap:4px 22px;background:#141417e8;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:9px 12px 9px 18px}
+nav a{display:flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none;font-size:15px;font-weight:500}nav a:hover{color:var(--ink)}
+nav a.n{color:var(--ink);font-weight:700;font-size:17px;margin-right:auto}
+.flags{display:flex;gap:2px;margin-left:6px}
+.flags button{width:44px;height:44px;border:0;background:none;padding:12px 8px;border-radius:10px;cursor:pointer;opacity:.5}
+.flags button[aria-pressed=true]{opacity:1;background:#ffffff1c}.flags svg{width:28px;height:20px;border-radius:3px}
+.hero{text-align:center;padding-block:clamp(72px,12vw,132px) clamp(64px,9vw,104px)}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #12b5ea66;background:#12b5ea1a;color:var(--blue);border-radius:99px;padding:6px 16px;font-size:14px;font-weight:600;margin-bottom:24px}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.lead{font-size:clamp(18px,2.200vw,21px);line-height:1.55;color:#d6d9e0;max-width:33em;margin:24px auto 0;text-wrap:balance}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.b{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Geist,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.b:hover{border-color:var(--blue)}.b.f{background:var(--blue);border-color:var(--blue);color:#04131a}.b.f:hover{background:#4ccbf5}
+.b svg,.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.ic{display:flex;justify-content:center;gap:14px;margin-top:30px}.ic a{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--soft)}.ic a:hover{color:var(--blue);border-color:var(--blue)}
+section{padding-block:clamp(44px,7vw,80px)}
+.sub{color:var(--soft);margin-top:12px;max-width:40em}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.stack div,.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.stack div{padding:20px 22px}.stack h3{font-size:16px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags li{font:13px/1.4 var(--mono);color:var(--soft);background:var(--chip);border:1px solid var(--line);border-radius:7px;padding:4px 9px}
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fil button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--soft);font:600 14px Geist,system-ui,sans-serif;cursor:pointer}
+.fil button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#04131a}
+#tl{position:relative;margin-top:36px;display:grid;gap:32px}
+#tl:before,#fill{content:"";position:absolute;left:14px;top:26px;bottom:0;width:2px;background:#24303a}
+#fill{background:var(--blue);transform-origin:top;transform:scaleY(0)}
+#tl li.e{position:relative;padding-left:52px}
+.e:before{content:"";position:absolute;left:5px;top:24px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--blue);z-index:1}
+.e.on:before{background:var(--blue);box-shadow:0 0 0 5px #12b5ea2e}
+.card{padding:clamp(20px,3vw,30px)}.e:hover .card{border-color:#12b5ea73}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}
+time{font:600 14px var(--mono);color:var(--blue)}
+.st{font-size:13px;font-weight:600;border-radius:7px;padding:4px 10px;background:#26262c;color:#d6d9e0}.st.now{background:#12b5ea21;color:var(--blue)}
+.q{color:#d6d9e0;font-size:17px;margin-top:6px}
+.chk{margin-top:16px;display:grid;gap:9px;color:var(--soft)}.chk li{position:relative;padding-left:26px}
+.chk li:before{content:"";position:absolute;left:3px;top:7px;width:11px;height:6px;border:solid var(--blue);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.chk li.no{color:#d6d9e0}.chk li.no:before{width:9px;height:9px;top:8px;border-width:2px;border-radius:50%;transform:none}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.num div{border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.num dd{font-size:24px;line-height:1.25;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}.num dt{font-size:14px;line-height:1.35;color:var(--soft)}
+.card .b{margin-top:20px}
+.ab{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.ab img{width:100%;height:auto;display:block;border-radius:16px;background:#fff}.ab p{margin-top:16px;color:#d6d9e0;max-width:38em}
+.end{border-top:1px solid var(--line);text-align:center}.end .sub{margin-inline:auto}.end small{display:block;margin-top:56px;font-size:14px;color:var(--soft)}
+@media(max-width:720px){.stack{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}.ab img{max-width:180px}nav a:not(.n){display:none}#tl li.e{padding-left:34px}#tl:before,#fill{left:8px}.e:before{left:0;width:18px;height:18px}.w{padding-inline:16px}}
+@media(max-width:520px){.num{grid-template-columns:minmax(0,1fr);gap:8px}.num div{flex-direction:row-reverse;justify-content:space-between;align-items:center;gap:14px}.end .b{max-width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="bar"><nav><a class="n" href="#top">Jorge Soriano</a><a href="#proyectos" data-t="n1"></a><a href="#sobre-mi" data-t="n2"></a><a href="#contacto" data-t="n3"></a>
+<div class="flags">
+<button id="es" type="button" aria-label="Español"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#c60b1e" d="M0 0h30v20H0z"/><path fill="#ffc400" d="M0 5h30v10H0z"/></svg></button>
+<button id="en" type="button" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path stroke="#fff" stroke-width="8" d="M0 0l60 40M60 0L0 40"/><path stroke="#c8102e" stroke-width="3" d="M0 0l60 40M60 0L0 40"/><path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/><path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/></svg></button>
+</div></nav></header>
+<main>
+<div class="w hero" id="top"><p class="pill" data-t="pill"></p><h1>Jorge Soriano</h1><p class="lead" data-t="lead"></p>
+<div class="act"><a class="b f" href="#proyectos" data-t="see"></a><a class="b cv" href="cv/CV_Jorge_Soriano_ES.pdf" download data-t="cv"></a></div>
+<div class="ic"><a href="https://github.com/Jsoriano99" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-4a3.6 3.6 0 0 0-1-2.8c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 19 3.6 5 5 0 0 0 18.900 0.500S17.700.100 15 1.900a13.400 13.400 0 0 0-7 0C5.300.100 4.100.500 4.100.500A5 5 0 0 0 4 3.600a5.400 5.400 0 0 0-1.500 3.700c0 5.300 3.300 6.500 6.500 6.900A3.600 3.600 0 0 0 8 17v4M8 18c-4.500 1.500-4.500-2.500-6.500-3" transform="translate(0 1.500)"/></svg></a><a href="https://www.linkedin.com/in/jorge-soriano-piju%C3%A1n/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4.200v.1M9.500 20V9M9.500 13.500c0-6 10-6 10 0V20"/></svg></a><a href="mailto:jsorianopijuan99@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="4.500" width="19" height="15" rx="2.500"/><path d="M3 7l9 6.500L21 7"/></svg></a></div></div>
+<section id="proyectos"><div class="w"><h2 data-t="ph"></h2><p class="sub" data-t="ps"></p><div class="fil" id="fil"></div><ol id="tl"></ol></div></section>
+<section><div class="w"><h2 data-t="sh"></h2><div class="stack" id="stack"></div></div></section>
+<section id="sobre-mi"><div class="w ab"><img src="foto.jpg" width="359" height="400" alt="Jorge Soriano"><div><h2 data-t="ah"></h2><p data-t="a1"></p><p data-t="a2"></p></div></div></section>
+</main>
+<footer class="end" id="contacto"><section class="w"><h2 data-t="ch"></h2><p class="sub" data-t="cp"></p>
+<div class="act"><a class="b f" href="mailto:jsorianopijuan99@gmail.com">jsorianopijuan99@gmail.com</a><a class="b" href="https://www.linkedin.com/in/jorge-soriano-piju%C3%A1n/">LinkedIn</a><a class="b cv" href="cv/CV_Jorge_Soriano_ES.pdf" download data-t="cv"></a></div><small data-t="ft"></small></section></footer>
+<script>{
+const G='https://github.com/Jsoriano99/',GH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-4a3.6 3.6 0 0 0-1-2.8c3.2-.4 6.5-1.6 6.5-7A5.4 5.4 0 0 0 19 3.6 5 5 0 0 0 18.900 0.500S17.700.100 15 1.900a13.400 13.400 0 0 0-7 0C5.300.100 4.100.500 4.100.500A5 5 0 0 0 4 3.600a5.400 5.400 0 0 0-1.500 3.700c0 5.300 3.300 6.500 6.500 6.900A3.600 3.600 0 0 0 8 17v4M8 18c-4.500 1.500-4.500-2.500-6.500-3" transform="translate(0 1.500)"/></svg>',$=s=>document.querySelector(s);
+const R=['sql-data-analytics-project','runner-performance-dashboard','','gmb-lead-finder','amazon-web-scraper'],K=['sql','py','sql','py','py'],NOW=[1,1,1,0,0];
+const TG=[['MySQL 8','SQL','CSV'],['Python','pandas','Jupyter'],['SQL','Cloudflare D1','Google Search Console','Astro'],['Python','pandas','Pydantic','Streamlit','pytest'],['Python','Playwright','CSV']];
+const T={es:{n1:'Proyectos',n2:'Sobre mí',n3:'Contacto',pill:'SQL y Python',
+lead:'Analista de datos. Convierto datos desordenados en respuestas que ayudan a decidir, y avanzo hacia Data Engineer.',see:'Ver proyectos',cv:'Descargar CV',
+ph:'Mis proyectos en el tiempo',ps:'Del más reciente al primero. En los que siguen en marcha indico qué falta.',f:['Todos','SQL','Python'],code:'Ver código en GitHub',
+sh:'Con qué trabajo',stack:['Bases de datos','Python','Análisis y entrega'],
+ah:'Sobre mí',a1:'Estoy terminando el Grado en Ingeniería Informática en la Universidad de Córdoba. Me gusta el recorrido completo: conseguir los datos, comprobar que son fiables y convertirlos en una respuesta útil.',
+a2:'Aprendo construyendo. Además de los proyectos de datos, llevo mis propias webs de captación de clientes y monto mi servidor en casa.',
+ch:'¿Hablamos?',cp:'Busco mi primer puesto como analista de datos, en Madrid o en remoto.',ft:'Jorge Soriano Pijuán, Córdoba',
+p:[
+{w:'Dic 2026 - hoy',s:'En curso',h:'Canales de venta de Google Merchandise Store',q:'¿Qué canales convierten más y cuántos ingresos aporta cada uno?',b:['Pregunta de negocio, indicadores y alcance definidos.','Tres ficheros mensuales cargados y unidos en una sola tabla.'],x:'Falta la limpieza, el análisis y las conclusiones.',m:[['99.101','filas cargadas'],['3','meses de datos'],['2 de 7','fases terminadas']]},
+{w:'Nov 2026 - hoy',s:'En curso, Trabajo Fin de Grado',h:'Panel de rendimiento para corredores',q:'¿Estoy mejorando, o solo corro en días más fáciles?',b:['Leo una exportación de Apple Health de unos 940 MB por partes, sin cargarla entera en memoria.','Compruebo la calidad de cada carrera antes de calcular nada.'],x:'Falta el panel y el modelo de predicción.',m:[['133','carreras registradas'],['69','válidas, del reloj'],['18','comparables entre sí']]},
+{w:'Jul 2026 - hoy',s:'Negocio propio, activo',h:'Slocal, captación de clientes',q:'¿Qué páginas y qué ciudades atraen a más gente?',b:['Creo y mantengo webs locales de alquiler de furgonetas.','Cada solicitud se guarda en una base de datos SQL con su página y su vehículo, y un panel las resume.','Cada semana reviso Search Console para decidir qué cambiar.'],x:'El código es privado porque es un negocio en marcha.',m:[['4','webs activas'],['3.732','impresiones en Google en 28 días'],['+91 %','frente a los 28 días anteriores']]},
+{w:'Jun 2026',s:'Terminado',h:'GMB Lead Finder',q:'¿Qué negocios necesitan mejorar su ficha de Google?',b:['Valida fichas de Google y descarta las que no sirven.','Puntúa el resto de 0 a 100, con criterios que se pueden revisar uno a uno.','Incluye un panel y exportación a CSV y Excel.'],m:[['7','criterios de puntuación'],['2','filtros previos'],['69','tests superados']]},
+{w:'Nov 2025',s:'Primera versión',h:'Precios de Amazon',q:'¿Cuánto cuesta hoy cada producto de una lista?',b:['Abre cada producto con un navegador automatizado y recoge su título y su precio.','Guarda el resultado en un CSV listo para analizar.'],x:'Es solo la extracción: no incluye análisis ni panel.'}]},
+en:{n1:'Projects',n2:'About me',n3:'Contact',pill:'SQL and Python',
+lead:'Data analyst. I turn messy data into answers that help people decide, and I am working towards becoming a Data Engineer.',see:'See projects',cv:'Download CV',
+ph:'My projects over time',ps:'From the latest to the first. For those still under way, I say what is missing.',f:['All','SQL','Python'],code:'See code on GitHub',
+sh:'What I work with',stack:['Databases','Python','Analysis and delivery'],
+ah:'About me',a1:'I am finishing my degree in Computer Engineering at the University of Córdoba. I enjoy the whole path: getting the data, checking it can be trusted and turning it into a useful answer.',
+a2:'I learn by building. Besides my data projects, I run my own lead generation websites and I am setting up my own home server.',
+ch:'Shall we talk?',cp:'I am looking for my first data analyst role, in Madrid or remote.',ft:'Jorge Soriano Pijuán, Córdoba, Spain',
+p:[
+{w:'Dec 2026 - today',s:'In progress',h:'Google Merchandise Store sales channels',q:'Which channels convert best, and how much revenue does each one bring?',b:['Business question, metrics and scope defined.','Three monthly files loaded and combined into a single table.'],x:'Cleaning, analysis and conclusions are still to come.',m:[['99,101','rows loaded'],['3','months of data'],['2 of 7','phases finished']]},
+{w:'Nov 2026 - today',s:'In progress, final-year project',h:'Performance dashboard for runners',q:'Am I improving, or just running on easier days?',b:['I read an Apple Health export of about 940 MB in parts, without loading it all into memory.','I check the quality of every run before calculating anything.'],x:'The dashboard and the prediction model are still to come.',m:[['133','runs recorded'],['69','valid, from the watch'],['18','comparable with each other']]},
+{w:'Jul 2026 - today',s:'My own business, active',h:'Slocal, lead generation',q:'Which pages and cities attract more people?',b:['I build and run local van rental websites.','Each request is stored in a SQL database with its page and vehicle, and a dashboard sums them up.','Every week I review Search Console to decide what to change.'],x:'The code is private because it is a running business.',m:[['4','active websites'],['3,732','Google impressions in 28 days'],['+91%','against the previous 28 days']]},
+{w:'Jun 2026',s:'Finished',h:'GMB Lead Finder',q:'Which businesses need a better Google listing?',b:['Validates Google listings and discards the ones that do not qualify.','Scores the rest from 0 to 100, with criteria you can check one by one.','Includes a dashboard and CSV and Excel export.'],m:[['7','scoring criteria'],['2','filters first'],['69','tests passed']]},
+{w:'Nov 2025',s:'First version',h:'Amazon prices',q:'What does each product on a list cost today?',b:['Opens each product with an automated browser and collects its title and price.','Saves the result to a CSV ready to analyse.'],x:'It only extracts data: no analysis or dashboard.'}]}};
+const ST=[['SQL','MySQL','SQLite (Cloudflare D1)'],['pandas','Playwright','Pydantic','pytest'],['Jupyter','Streamlit','Google Search Console','Git']];
+const tags=a=>`<ul class="tags">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+let L='es',F=0;
+const roll=()=>{const t=$('#tl').getBoundingClientRect(),y=innerHeight*.6;$('#fill').style.transform=`scaleY(${Math.max(0,Math.min(1,(y-t.top-26)/(t.height-26)))})`;document.querySelectorAll('.e').forEach(e=>e.classList.toggle('on',e.getBoundingClientRect().top+34<y))};
+const list=()=>{const t=T[L];$('#fil').innerHTML=t.f.map((x,i)=>`<button type="button" id="f${i}" aria-pressed="${i===F}">${x}</button>`).join('');
+$('#tl').innerHTML='<li id="fill" role="presentation"></li>'+t.p.map((p,i)=>F&&K[i]!==['','sql','py'][F]?'':`<li class="e"><article class="card"><div class="hd"><time>${p.w}</time><span class="st${NOW[i]?' now':''}">${p.s}</span></div><h3>${p.h}</h3><p class="q">${p.q}</p><ul class="chk">${p.b.map(x=>`<li>${x}</li>`).join('')}${p.x?`<li class="no">${p.x}</li>`:''}</ul>${p.m?`<dl class="num">${p.m.map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl>`:'<div style="height:20px"></div>'}${tags(TG[i])}${R[i]?`<a class="b" href="${G+R[i]}">${GH}${t.code}</a>`:''}</article></li>`).join('');roll()};
+const draw=l=>{L=l;const t=T[l];document.documentElement.lang=l;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+for(const k of['es','en'])$('#'+k).setAttribute('aria-pressed',k===l);
+$('#stack').innerHTML=t.stack.map((x,i)=>`<div><h3>${x}</h3>${tags(ST[i])}</div>`).join('');document.querySelectorAll('.cv').forEach(a=>a.href=`cv/CV_Jorge_Soriano_${l.toUpperCase()}.pdf`);list()};
+$('#fil').onclick=e=>{const b=e.target.closest('button');if(b){F=+b.id[1];list();$('#f'+F).focus()}};
+for(const k of['es','en'])$('#'+k).onclick=()=>{draw(k);try{localStorage.setItem('lang',k)}catch{}};
+addEventListener('scroll',roll,{passive:true});addEventListener('resize',roll);
+let s;try{s=localStorage.getItem('lang')}catch{}draw(s==='en'?'en':'es');
+}</script></body></html>
