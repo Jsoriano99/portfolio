@@ -20,15 +20,15 @@ CV = {
    f'<b>{A("issbc-diagnostico-conocimiento", "Diagnóstico de averías con un LLM local")} (trabajo de asignatura):</b> desarrollé en Python una aplicación de escritorio que envía los síntomas de un PC a un modelo de lenguaje (LLM) ejecutado en local con Ollama y muestra su diagnóstico junto al de un motor de reglas, para compararlos. Los datos no salen del equipo.',
    f'<b>Extracción de precios de Amazon ({A("amazon-web-scraper", "Amazon Web Scraper")}):</b> desarrollé en Python y Playwright una herramienta que recorre una lista de productos con un navegador automatizado, recoge el título y el precio de cada uno y los guarda en un CSV listo para analizar.',
   ],
-  school='UNIVERSIDAD DE CÓRDOBA, España - Grado en Ingeniería Informática', sdate='En curso',
+  school='UNIVERSIDAD DE CÓRDOBA, España - Ingeniería Informática', sdate='',
   ebul=[
-   f'<b>Trabajo Fin de Grado, {A("runner-performance-dashboard", "panel de rendimiento para corredores")} (en curso):</b> analicé en Python y pandas una exportación de Apple Health de unos 940 MB, leída por partes para no cargarla entera en memoria. De 133 carreras identifiqué 69 válidas y 18 comparables entre sí, y documenté cada decisión de limpieza y calidad de datos. Siguiente fase: dashboard y modelo predictivo.',
+   f'<b>{A("runner-performance-dashboard", "Panel de rendimiento para corredores")} (en curso):</b> analicé en Python y pandas una exportación de Apple Health de unos 940 MB, leída por partes para no cargarla entera en memoria. De 133 carreras identifiqué 69 válidas y 18 comparables entre sí, y documenté cada decisión de limpieza y calidad de datos. Siguiente fase: dashboard y modelo predictivo.',
   ],
   course='ANALYTICS &amp; AUTOMATION ACADEMY - Formación en análisis de datos', cdate='En curso',
-  cbul=[f'<b>{A("sql-data-analytics-project", "Proyecto de análisis con SQL")} (en curso):</b> he definido la pregunta de negocio y los KPI, y he unido en MySQL 3 ficheros mensuales con unas 99.000 sesiones de Google Merchandise Store. Siguiente fase: limpiar los datos y medir la conversión y los ingresos por canal.'],
+  cbul=[f'<b>{A("sql-data-analytics-project", "Proyecto de análisis con SQL")} (en curso):</b> uní y revisé en MySQL 3 ficheros mensuales con 99.099 sesiones de Google Merchandise Store y medí la conversión y los ingresos por canal. Referral convierte un 6,58 %, frente al 3,05 % de media, y aporta el 44 % de los ingresos. Siguiente fase: recomendaciones.'],
   lines=[('Competencias técnicas', 'SQL (MySQL, PostgreSQL, SQLite, Oracle PL/SQL), Python (pandas, Playwright, Pydantic, pytest), Streamlit, Jupyter, Google Search Console, Git, GitHub. Análisis de datos, limpieza de datos, calidad de datos, ETL, visualización de datos, dashboards, KPI, informes, web scraping.'),
          ('Idiomas', 'Español (nativo), inglés (intermedio).')],
-  ih='Intereses', ints=['Corredor: desde 2023 registro mis entrenamientos, y esos datos son la base de mi Trabajo Fin de Grado.', 'Servidor propio en casa, que administro desde la terminal para aprender redes y seguridad.']),
+  ih='Intereses', ints=['Corredor: desde 2023 registro mis entrenamientos, y esos datos son la base de mi panel para corredores.', 'Servidor propio en casa, que administro desde la terminal para aprender redes y seguridad.']),
  'EN': dict(
   file='CV_Jorge_Soriano_EN', exp='PROFESSIONAL EXPERIENCE', edu='EDUCATION', extra='ADDITIONAL INFORMATION',
   company='FREELANCE AND OWN BUSINESS, Córdoba, Spain', role='Data Analyst', date='2025 - Present',
@@ -42,15 +42,15 @@ CV = {
    f'<b>{A("issbc-diagnostico-conocimiento", "Fault diagnosis with a local LLM")} (university coursework):</b> developed a desktop application in Python that sends PC symptoms to a large language model (LLM) running locally on Ollama and shows its diagnosis next to that of a rule engine, so they can be compared. The data never leaves the computer.',
    f'<b>Amazon price extraction ({A("amazon-web-scraper", "Amazon Web Scraper")}):</b> built a tool in Python and Playwright that goes through a list of products with an automated browser, collects the title and price of each one and saves them to a CSV ready to analyse.',
   ],
-  school='UNIVERSITY OF CÓRDOBA, Spain - BSc Computer Engineering', sdate='In progress',
+  school='UNIVERSITY OF CÓRDOBA, Spain - Computer Engineering', sdate='',
   ebul=[
-   f'<b>Final-year project, {A("runner-performance-dashboard", "performance dashboard for runners")} (in progress):</b> analysed an Apple Health export of about 940 MB in Python and pandas, reading it in parts to avoid loading it all into memory. Out of 133 runs, identified 69 valid and 18 comparable ones, and documented every data cleaning and data quality decision. Next phase: dashboard and predictive model.',
+   f'<b>{A("runner-performance-dashboard", "Performance dashboard for runners")} (in progress):</b> analysed an Apple Health export of about 940 MB in Python and pandas, reading it in parts to avoid loading it all into memory. Out of 133 runs, identified 69 valid and 18 comparable ones, and documented every data cleaning and data quality decision. Next phase: dashboard and predictive model.',
   ],
   course='ANALYTICS &amp; AUTOMATION ACADEMY - Data analytics training', cdate='In progress',
-  cbul=[f'<b>{A("sql-data-analytics-project", "SQL analytics project")} (in progress):</b> defined the business question and KPIs, and combined 3 monthly files with about 99,000 Google Merchandise Store sessions in MySQL. Next phase: clean the data and measure conversion and revenue by channel.'],
+  cbul=[f'<b>{A("sql-data-analytics-project", "SQL analytics project")} (in progress):</b> combined and checked 3 monthly files with 99,099 Google Merchandise Store sessions in MySQL, and measured conversion and revenue by channel. Referral converts at 6.58%, against a 3.05% average, and brings 44% of revenue. Next phase: recommendations.'],
   lines=[('Technical Skills', 'SQL (MySQL, PostgreSQL, SQLite, Oracle PL/SQL), Python (pandas, Playwright, Pydantic, pytest), Streamlit, Jupyter, Google Search Console, Git, GitHub. Data analysis, data cleaning, data quality, ETL, data visualisation, dashboards, KPIs, reporting, web scraping.'),
          ('Languages', 'Spanish (native), English (intermediate).')],
-  ih='Interests', ints=['Runner: I have recorded my training since 2023, and that data is the basis of my final-year project.', 'Home server, which I manage from the terminal to learn about networks and security.']),
+  ih='Interests', ints=['Runner: I have recorded my training since 2023, and that data is the basis of my running dashboard.', 'Home server, which I manage from the terminal to learn about networks and security.']),
 }
 
 CSS = '''@page{size:A4;margin:11mm 13mm}*{box-sizing:border-box}
